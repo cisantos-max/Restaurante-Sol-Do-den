@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-AO" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Sol do Éden | Aberto 24 Horas em Luanda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Títulos elegantes) & Plus Jakarta Sans (Corpo limpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        eden: {
+                            950: '#081C15',
+                            900: '#0F2E24',
+                            800: '#164234',
+                            700: '#1E5A47',
+                            50: '#F2F7F4',
+                        },
+                        sun: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#E59A1C',
+                            600: '#C87D0B',
+                            50: '#FFFBEB',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE8DA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-eden-950 font-sans antialiased selection:bg-sun-400 selection:text-eden-950">
+
+    <!-- Notificação Toast (Substituto elegante para alert) -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Cabeçalho / Navbar -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logótipo Sol do Éden -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-eden-900 flex items-center justify-center text-sun-400 shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Ícone SVG Solar & Botânico -->
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="16" cy="16" r="6" fill="currentColor"/>
+                            <path d="M16 3V6M16 26V29M3 16H6M26 16H29M6.8 6.8L8.9 8.9M23.1 23.1L25.2 25.2M25.2 6.8L23.1 8.9M8.9 23.1L6.8 25.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M16 22C16 22 21 20.5 22 15C17.5 15.5 16 22 16 22Z" fill="#34D399"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-eden-950 block leading-none">Sol do Éden</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-sun-600">Restaurante • Luanda</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-eden-900/80">
+                    <a href="#inicio" class="hover:text-eden-950 transition-colors">Início</a>
+                    <a href="#diferenciais" class="hover:text-eden-950 transition-colors">Diferenciais</a>
+                    <a href="#menu" class="hover:text-eden-950 transition-colors">Menu</a>
+                    <a href="#avaliacoes" class="hover:text-eden-950 transition-colors">Críticas (5,0★)</a>
+                    <a href="#localizacao" class="hover:text-eden-950 transition-colors">Localização</a>
+                </nav>
+
+                <!-- Ações Direita -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Botão Carrinho / Pedido -->
+                    <button onclick="toggleCartDrawer()" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-eden-950 font-semibold text-sm flex items-center gap-2 transition-colors border border-cream-200" aria-label="Ver pedido">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-eden-800"></i>
+                        <span class="hidden sm:inline">O Meu Pedido</span>
+                        <span id="cart-badge" class="bg-sun-500 text-eden-950 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- CTA WhatsApp Navbar -->
+                    <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20no%20Restaurante%20Sol%20do%20%C3%89den." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-eden-900 hover:bg-eden-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-sun-400"></i>
+                        <span>Pedir Agora</span>
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-eden-950 hover:bg-cream-200 transition-colors" aria-label="Abrir menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-eden-900 hover:bg-cream-100">Início</a>
+            <a href="#diferenciais" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-eden-900 hover:bg-cream-100">Diferenciais</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-eden-900 hover:bg-cream-100">Menu da Casa</a>
+            <a href="#avaliacoes" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-eden-900 hover:bg-cream-100">Críticas 5,0 ★</a>
+            <a href="#localizacao" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-eden-900 hover:bg-cream-100">Localização & Horário</a>
+            <div class="pt-2">
+                <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20no%20Restaurante%20Sol%20do%20%C3%89den." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-eden-900 text-white font-semibold py-3.5 rounded-xl">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-sun-400"></i>
+                    <span>Pedir no WhatsApp (936 525 605)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative overflow-hidden bg-eden-950 text-cream-50 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:py-24">
+        <!-- Elementos Decorativos de Fundo -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] rounded-full bg-sun-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-eden-700/30 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Coluna de Texto (Copy persuasiva) -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <!-- Badge Aberto 24 Horas -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-eden-900/90 border border-sun-400/30 text-sun-300 text-xs sm:text-sm font-semibold shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <span>Aberto 24 Horas • Luanda, Angola</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white">
+                        Sabor autêntico a <span class="text-sun-400 italic">qualquer hora</span> do dia ou da noite.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cream-100/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Do pequeno-almoço reforçado aos clássicos da madrugada, o <strong class="text-white font-semibold">Restaurante Sol do Éden</strong> prepara o seu pedido na hora. Desfrute no nosso espaço em Luanda, peça para recolha rápida ou receba onde estiver.
+                    </p>
+
+                    <!-- Botões Principais -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20no%20Restaurante%20Sol%20do%20%C3%89den." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-sun-500 hover:bg-sun-400 text-eden-950 font-bold px-7 py-4 rounded-2xl shadow-lg shadow-sun-500/20 transition-all hover:-translate-y-0.5 text-base">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Pedir no WhatsApp</span>
+                        </a>
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-eden-900 hover:bg-eden-800 text-white border border-eden-700 font-semibold px-7 py-4 rounded-2xl transition-all text-base">
+                            <span>Explorar Menu</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5 text-sun-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Prova Social Google Maps -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 border-t border-eden-800/80 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="flex text-sun-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="font-bold text-white">5,0</span>
+                            <span class="text-cream-100/70">no Google Maps</span>
+                        </div>
+                        <span class="hidden sm:inline text-eden-700">•</span>
+                        <div class="flex items-center gap-2 text-cream-100/80">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Comer no local • Recolha • Entrega</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual / Destaque Especialidade -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Card Principal Visual -->
+                        <div class="rounded-3xl overflow-hidden bg-eden-900 border border-eden-800 shadow-2xl p-3">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" 
+                                    onerror="this.src='https://placehold.co/800x600/164234/FBBF24?text=Hamburger+Sol+do+Eden'"
+                                    alt="Hambúrguer Sol do Éden" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-eden-950/90 via-eden-950/20 to-transparent"></div>
+                                
+                                <!-- Tag Especialidade -->
+                                <div class="absolute top-4 left-4 bg-sun-500 text-eden-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl shadow">
+                                    Favorito da Casa
+                                </div>
+
+                                <!-- Info sobreposta na imagem -->
+                                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                    <div>
+                                        <p class="text-xs text-sun-300 font-semibold uppercase tracking-wider">Destaque do Menu</p>
+                                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Hambúrguer Sol do Éden</h3>
+                                    </div>
+                                    <button onclick="addToCart('Hambúrguer Sol do Éden', 4500)" class="shrink-0 bg-white hover:bg-sun-400 text-eden-950 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                        <span>Pedir</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Barra inferior do Card Hero -->
+                            <div class="pt-3 pb-1 px-2 flex items-center justify-between text-xs sm:text-sm text-cream-100/80">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="clock" class="w-4 h-4 text-sun-400"></i>
+                                    Cozinha ativa 24h/7d
+                                </span>
+                                <span class="font-semibold text-sun-300">Luanda • 3755+PJ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Diferenciais -->
+    <section id="diferenciais" class="py-16 sm:py-20 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-sun-600">Porquê escolher-nos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-eden-950 mt-2">Hospitalidade e sabor sem hora marcada</h2>
+                <p class="text-eden-900/75 mt-3 text-base">Seja para começar o dia com energia ou matar a fome durante a madrugada em Luanda, estamos sempre de portas abertas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-cream-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-sun-50 text-sun-600 flex items-center justify-center mb-6 border border-sun-300/40">
+                        <i data-lucide="clock-12" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-eden-950 mb-2">Aberto 24 Horas</h3>
+                    <p class="text-eden-900/75 text-sm sm:text-base leading-relaxed">
+                        Funcionamento contínuo todos os dias da semana, incluindo domingos e feriados. Pequeno-almoço, almoço, lanche ou ceia sempre disponíveis.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-cream-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-eden-50 text-eden-800 flex items-center justify-center mb-6 border border-eden-700/15">
+                        <i data-lucide="utensils-crossed" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-eden-950 mb-2">3 Formas de Desfrutar</h3>
+                    <p class="text-eden-900/75 text-sm sm:text-base leading-relaxed">
+                        Acomode-se para <strong>comer no local</strong> com conforto, passe para <strong>recolha móvel</strong> rápida ou peça <strong>entrega</strong> diretamente pelo WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-cream-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-sun-50 text-sun-600 flex items-center justify-center mb-6 border border-sun-300/40">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-eden-950 mb-2">Avaliação 5,0 Estrelas</h3>
+                    <p class="text-eden-900/75 text-sm sm:text-base leading-relaxed">
+                        Nota máxima no Google Maps atribuída pelos nossos clientes, destacando a qualidade da comida, o atendimento próximo e o ambiente acolhedor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Menu Interativo -->
+    <section id="menu" class="py-16 sm:py-24 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho do Menu -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sun-600">Sabores do Sol do Éden</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-eden-950 mt-2">O Nosso Menu</h2>
+                    <p class="text-eden-900/75 mt-2 max-w-xl text-sm sm:text-base">
+                        Escolha os seus favoritos abaixo para enviar o pedido direto ao nosso WhatsApp ou adicione vários itens ao carrinho.
+                    </p>
+                </div>
+
+                <!-- Filtros de Categoria -->
+                <div class="flex flex-wrap gap-2" id="menu-filters">
+                    <button onclick="filterMenu('todos')" data-filter="todos" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-eden-900 text-white shadow-sm transition-all">
+                        Todos os Itens
+                    </button>
+                    <button onclick="filterMenu('destaques')" data-filter="destaques" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-eden-900 hover:bg-cream-200 border border-cream-200 transition-all">
+                        Destaques da Casa
+                    </button>
+                    <button onclick="filterMenu('lanches')" data-filter="lanches" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-eden-900 hover:bg-cream-200 border border-cream-200 transition-all">
+                        Pequeno-Almoço & Lanches
+                    </button>
+                    <button onclick="filterMenu('pratos')" data-filter="pratos" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-eden-900 hover:bg-cream-200 border border-cream-200 transition-all">
+                        Pratos & Bebidas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grelha de Produtos (Renderizada via JS) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards inseridos dinamicamente -->
+            </div>
+
+            <!-- Nota informativa sobre o protótipo -->
+            <div class="mt-10 p-4 rounded-2xl bg-white/80 border border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-eden-900/70">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="info" class="w-4 h-4 text-sun-600 shrink-0"></i>
+                    <span>Os pratos <strong>Hambúrguer Sol do Éden</strong> e <strong>Tosta Mista</strong> são destaques reais da casa. Os restantes itens e valores em Kwanzas (Kz) são ilustrativos para demonstração.</span>
+                </div>
+                <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20o%20menu%20completo%20de%20hoje%20do%20Restaurante%20Sol%20do%20%C3%89den." target="_blank" rel="noopener noreferrer" class="shrink-0 font-bold text-eden-900 hover:text-sun-600 underline underline-offset-4">
+                    Pedir menu completo no WhatsApp →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Avaliações Reais (Google Maps 5,0) -->
+    <section id="avaliacoes" class="py-16 sm:py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sun-600">Quem já visitou aprova</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-eden-950 mt-2">Classificação 5,0 no Google</h2>
+                </div>
+                <div class="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-2xl border border-cream-200 shadow-sm">
+                    <span class="font-serif text-2xl font-bold text-eden-950">5,0</span>
+                    <div>
+                        <div class="flex text-sun-500">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span class="text-xs text-eden-900/60 font-medium">Baseado nas críticas do Google</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Crítica 1: Valter -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-sun-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-eden-50 text-eden-800">Guia Local</span>
+                        </div>
+                        <p class="text-eden-950 font-medium italic mb-3">"Sim para quem quiser — excelente experiência tanto na qualidade da comida como no atendimento."</p>
+                        <div class="flex gap-3 text-xs font-semibold text-eden-900/70 mb-6">
+                            <span class="bg-cream-100 px-2.5 py-1 rounded-md">Comida: 5/5</span>
+                            <span class="bg-cream-100 px-2.5 py-1 rounded-md">Serviço: 5/5</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-eden-900 text-sun-400 font-bold flex items-center justify-center text-sm">VS</div>
+                        <div>
+                            <p class="font-bold text-sm text-eden-950">Valter (Serafim)</p>
+                            <p class="text-xs text-eden-900/60">Avaliação verificada • Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crítica 2: Lúcia Caneco -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-sun-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sun-50 text-sun-600">Pequeno-almoço</span>
+                        </div>
+                        <p class="text-eden-950 font-medium italic mb-3">"Ótima opção para o pequeno-almoço em Luanda. Ambiente agradável, atendimento simpático e produtos frescos."</p>
+                        <div class="flex gap-3 text-xs font-semibold text-eden-900/70 mb-6">
+                            <span class="bg-cream-100 px-2.5 py-1 rounded-md">Refeição: Pequeno-almoço</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-sun-500 text-eden-950 font-bold flex items-center justify-center text-sm">LC</div>
+                        <div>
+                            <p class="font-bold text-sm text-eden-950">Lúcia Caneco</p>
+                            <p class="text-xs text-eden-900/60">Avaliação verificada • Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crítica 3: Graciela Carvalho -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-sun-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-eden-50 text-eden-800">5 Estrelas</span>
+                        </div>
+                        <p class="text-eden-950 font-medium italic mb-3">"Excelente comida e serviço impecável. Um espaço acolhedor e confiável para qualquer refeição."</p>
+                        <div class="flex gap-3 text-xs font-semibold text-eden-900/70 mb-6">
+                            <span class="bg-cream-100 px-2.5 py-1 rounded-md">Comida: 5/5</span>
+                            <span class="bg-cream-100 px-2.5 py-1 rounded-md">Serviço: 5/5</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-eden-800 text-white font-bold flex items-center justify-center text-sm">GC</div>
+                        <div>
+                            <p class="font-bold text-sm text-eden-950">Graciela Carvalho</p>
+                            <p class="text-xs text-eden-900/60">Avaliação verificada • Google</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Localização, Horários & Contacto -->
+    <section id="localizacao" class="py-16 sm:py-24 bg-eden-950 text-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Informações de Contacto -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sun-400">Visite-nos ou Peça Já</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Onde estamos em Luanda</h2>
+                    <p class="text-cream-100/75 text-base leading-relaxed">
+                        Estamos localizados em Luanda e prontos para o receber a qualquer hora. Se preferir comodidade, envie uma mensagem pelo WhatsApp e preparamos o seu pedido para recolha ou entrega.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Morada -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-eden-900/70 border border-eden-800">
+                            <div class="w-11 h-11 rounded-xl bg-sun-500/15 text-sun-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-sm sm:text-base">Morada & Localização</h3>
+                                <p class="text-cream-100/80 text-sm mt-0.5">Luanda, Angola</p>
+                                <p class="text-xs text-sun-300 font-mono mt-1">Plus Code Google Maps: 3755+PJ Luanda</p>
+                            </div>
+                        </div>
+
+                        <!-- Horário -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-eden-900/70 border border-eden-800">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-white text-sm sm:text-base">Horário de Funcionamento</h3>
+                                    <span class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Aberto agora</span>
+                                </div>
+                                <p class="text-cream-100/80 text-sm mt-0.5">Aberto 24 horas por dia • Segunda a Domingo</p>
+                            </div>
+                        </div>
+
+                        <!-- Telefone / WhatsApp -->
+                        <div class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-eden-900/70 border border-eden-800">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-sun-500/15 text-sun-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm sm:text-base">Telefone & WhatsApp</h3>
+                                    <p class="text-cream-100/90 font-semibold text-base mt-0.5">+244 936 525 605</p>
+                                </div>
+                            </div>
+                            <button onclick="copyPhoneNumber()" class="px-3 py-2 rounded-xl bg-eden-800 hover:bg-eden-700 text-xs font-semibold text-cream-50 flex items-center gap-1.5 transition-colors shrink-0">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-sun-400"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cartão Visual de Mapa / Direções -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl overflow-hidden bg-eden-900 border border-eden-800 shadow-2xl p-6 sm:p-8 relative">
+                        <!-- Ilustração estilizada de Mapa de Luanda -->
+                        <div class="relative rounded-2xl overflow-hidden bg-eden-950 border border-eden-800 h-72 sm:h-80 flex flex-col items-center justify-center p-6 text-center">
+                            <!-- Padrão de grelha de mapa SVG -->
+                            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FBBF24" stroke-width="0.6"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#map-grid)" />
+                                <path d="M0 180 Q 180 120 400 210 T 800 150" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="6 6"/>
+                                <path d="M120 0 Q 160 150 110 350" fill="none" stroke="#FBBF24" stroke-width="2"/>
+                            </svg>
+
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-16 h-16 rounded-full bg-sun-500/20 flex items-center justify-center mb-4 animate-bounce">
+                                    <div class="w-11 h-11 rounded-full bg-sun-500 text-eden-950 flex items-center justify-center shadow-lg">
+                                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Restaurante Sol do Éden</h3>
+                                <p class="text-sm text-cream-100/75 mt-1">3755+PJ Luanda, Angola</p>
+                                
+                                <div class="mt-6 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Sol+do+Eden+3755+PJ+Luanda" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-100 text-eden-950 font-bold text-sm px-5 py-3 rounded-xl shadow transition-all">
+                                        <i data-lucide="navigation" class="w-4 h-4 text-eden-800"></i>
+                                        <span>Abrir no Google Maps</span>
+                                    </a>
+                                    <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Pode%20enviar-me%20a%20localiza%C3%A7%C3%A3o%20exata%20do%20Restaurante%20Sol%20do%20%C3%89den%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-eden-800 hover:bg-eden-700 text-white font-semibold text-sm px-5 py-3 rounded-xl border border-eden-700 transition-all">
+                                        <i data-lucide="send" class="w-4 h-4 text-sun-400"></i>
+                                        <span>Pedir Pin no WhatsApp</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-eden-950 border-t border-eden-900 text-cream-100/70 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-eden-900">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-eden-900 flex items-center justify-center text-sun-400">
+                        <i data-lucide="sun" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg font-bold text-white">Restaurante Sol do Éden</span>
+                        <p class="text-xs text-cream-100/60">Aberto 24 Horas • Luanda, Angola</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+                    <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+                    <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+                    <a href="#avaliacoes" class="hover:text-white transition-colors">Avaliações</a>
+                    <a href="#localizacao" class="hover:text-white transition-colors">Localização</a>
+                    <a href="tel:+244936525605" class="text-sun-400 font-semibold hover:underline">936 525 605</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-100/50 text-center sm:text-left">
+                <p>© 2026 Restaurante Sol do Éden. Todos os direitos reservados.</p>
+                <p class="bg-eden-900/80 text-cream-100/70 px-3 py-1.5 rounded-lg border border-eden-800">
+                    Protótipo de demonstração criado para o Restaurante Sol do Éden
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante de WhatsApp -->
+    <a href="https://wa.me/244936525605?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20no%20Restaurante%20Sol%20do%20%C3%89den." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl transition-all hover:scale-105" aria-label="Contactar via WhatsApp">
+        <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+        <span class="hidden sm:inline text-sm">Pedir no WhatsApp</span>
+    </a>
+
+    <!-- Drawer Lateral do Pedido / Carrinho -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-eden-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Topo Drawer -->
+        <div class="p-6 bg-eden-950 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-sun-400"></i>
+                <div>
+                    <h3 class="font-serif text-lg font-bold">O Seu Pedido</h3>
+                    <p class="text-xs text-cream-100/70">Envio direto via WhatsApp • 936 525 605</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer()" class="p-2 rounded-xl bg-eden-900 hover:bg-eden-800 text-cream-100" aria-label="Fechar carrinho">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Itens -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Itens inseridos via JS -->
+        </div>
+
+        <!-- Rodapé Drawer -->
+        <div class="p-6 bg-white border-t border-cream-200 space-y-4">
+            <!-- Modalidade de Entrega -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-eden-900/70 mb-2">Como deseja receber?</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setOrderMode('Comer no local')" class="order-mode-btn active py-2 px-2 rounded-xl text-xs font-bold border border-eden-900 bg-eden-900 text-white text-center">No Local</button>
+                    <button type="button" onclick="setOrderMode('Recolha móvel')" class="order-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 text-eden-900 text-center">Recolha</button>
+                    <button type="button" onclick="setOrderMode('Entrega')" class="order-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 text-eden-900 text-center">Entrega</button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-cream-100">
+                <span class="text-sm font-semibold text-eden-900/75">Total Estimado:</span>
+                <span id="cart-total" class="font-serif text-2xl font-bold text-eden-950">0 Kz</span>
+            </div>
+
+            <button onclick="sendOrderToWhatsApp()" id="checkout-whatsapp-btn" class="w-full py-4 px-6 rounded-2xl bg-sun-500 hover:bg-sun-400 disabled:opacity-50 disabled:cursor-not-allowed text-eden-950 font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Enviar Pedido no WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Dados do Menu (Destaques reais do Google Maps + Complementos ilustrativos)
+        const menuItems = [
+            {
+                id: 'hamburguer-eden',
+                name: 'Hambúrguer Sol do Éden',
+                category: 'destaques',
+                tag: 'Especialidade Real',
+                isRealHighlight: true,
+                price: 4500,
+                description: 'O clássico da casa: carne suculenta grelhada na hora, queijo derretido, vegetais frescos, molho especial Sol do Éden e batatas fritas crocantes.',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Hamburger+Sol+do+Eden'
+            },
+            {
+                id: 'tosta-mista',
+                name: 'Tosta Mista',
+                category: 'lanches',
+                tag: 'Destaque do Menu',
+                isRealHighlight: true,
+                price: 2200,
+                description: 'Pão de forma dourado e crocante na chapa com fiambre selecionado e queijo fundido. Ideal para o pequeno-almoço ou lanche a qualquer hora.',
+                image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Tosta+Mista'
+            },
+            {
+                id: 'pequeno-almoco-eden',
+                name: 'Pequeno-Almoço Completo',
+                category: 'lanches',
+                tag: 'Manhãs & Madrugadas',
+                isRealHighlight: false,
+                price: 3800,
+                description: 'Ovos mexidos cremosos, pão torrado com manteiga, fiambre, queijo, sumo natural do dia e café expresso ou meia de leite.',
+                image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Pequeno+Almoco'
+            },
+            {
+                id: 'prego-prato',
+                name: 'Prego no Prato à Sol do Éden',
+                category: 'pratos',
+                tag: 'Prato Principal',
+                isRealHighlight: false,
+                price: 5800,
+                description: 'Bife da vazia tenro grelhado com alho e louro, acompanhado de ovo estrelado, arroz solto, batata frita e salada mista.',
+                image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Prego+no+Prato'
+            },
+            {
+                id: 'omelete-mista',
+                name: 'Omelete Mista & Salada',
+                category: 'lanches',
+                tag: 'Leve & Nutritivo',
+                isRealHighlight: false,
+                price: 2900,
+                description: 'Omelete fofa preparada na hora com queijo, fiambre e ervas aromáticas, servida com salada fresca e torradas.',
+                image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Omelete+Mista'
+            },
+            {
+                id: 'sumos-naturais',
+                name: 'Sumo Natural de Fruta Fresca',
+                category: 'pratos',
+                tag: 'Refrescante 24h',
+                isRealHighlight: false,
+                price: 1500,
+                description: 'Sumo natural preparado no momento (Manga, Maracujá, Ananás ou Laranja). Sem conservantes, bem fresco.',
+                image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x400/164234/FBBF24?text=Sumo+Natural'
+            }
+        ];
+
+        // Estado do Carrinho
+        let cart = [];
+        let selectedOrderMode = 'Comer no local';
+        const WHATSAPP_NUMBER = '244936525605';
+
+        // Formatar moeda em Kwanzas
+        function formatKz(value) {
+            return value.toLocaleString('pt-AO') + ' Kz';
+        }
+
+        // Renderizar Cards do Menu
+        function renderMenu(filter = 'todos') {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'todos' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === filter || (filter === 'destaques' && item.isRealHighlight));
+
+            filtered.forEach(item => {
+                const directMsg = encodeURIComponent(`Olá! Gostaria de pedir: 1x ${item.name} (${formatKz(item.price)}) no Restaurante Sol do Éden.`);
+                const directWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${directMsg}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group';
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-eden-900">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.src='${item.fallback}'"
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-xl text-xs font-bold shadow-sm ${item.isRealHighlight ? 'bg-sun-500 text-eden-950' : 'bg-eden-950/85 text-cream-50 backdrop-blur-xs'}">
+                                    ${item.tag}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 pb-4">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-eden-950 leading-snug">${item.name}</h3>
+                                <span class="font-bold text-base text-sun-600 shrink-0">${formatKz(item.price)}</span>
+                            </div>
+                            <p class="text-sm text-eden-900/75 leading-relaxed">${item.description}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+                        <button onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="flex-1 py-3 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-eden-950 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4 text-eden-800"></i>
+                            <span>Adicionar</span>
+                        </button>
+                        <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-eden-900 hover:bg-eden-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5" title="Pedir apenas este prato no WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-sun-400"></i>
+                            <span>Pedir Já</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Filtrar Menu
+        function filterMenu(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-eden-900 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-eden-900 hover:bg-cream-200 border border-cream-200 transition-all';
+                }
+            });
+            renderMenu(category);
+        }
+
+        // Adicionar ao Carrinho
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`"${name}" adicionado ao pedido!`);
+        }
+
+        // Alterar Quantidade
+        function updateItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Atualizar UI do Carrinho
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-whatsapp-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = formatKz(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-eden-900/50">
+                        <i data-lucide="utensils" class="w-12 h-12 mb-3 text-eden-900/30"></i>
+                        <p class="font-serif text-lg font-bold text-eden-900/70">O seu pedido está vazio</p>
+                        <p class="text-xs mt-1 max-w-xs">Escolha pratos no menu para montar o seu pedido e enviar diretamente para o WhatsApp do restaurante.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-white p-4 rounded-2xl border border-cream-200 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-eden-950">${item.name}</h4>
+                            <p class="text-xs font-semibold text-sun-600 mt-0.5">${formatKz(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-cream-100 rounded-xl p-1">
+                            <button onclick="updateItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-cream-200 text-eden-950 font-bold flex items-center justify-center shadow-2xs">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white hover:bg-cream-200 text-eden-950 font-bold flex items-center justify-center shadow-2xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Selecionar Modalidade (Local, Recolha, Entrega)
+        function setOrderMode(mode) {
+            selectedOrderMode = mode;
+            document.querySelectorAll('.order-mode-btn').forEach(btn => {
+                if (btn.textContent.includes(mode.split(' ')[0]) || (mode === 'Comer no local' && btn.textContent === 'No Local')) {
+                    btn.className = 'order-mode-btn active py-2 px-2 rounded-xl text-xs font-bold border border-eden-900 bg-eden-900 text-white text-center';
+                } else {
+                    btn.className = 'order-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 text-eden-900 text-center';
+                }
+            });
+        }
+
+        // Enviar Pedido Completo para WhatsApp
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            const lines = cart.map(item => `• ${item.qty}x ${item.name} (${formatKz(item.price * item.qty)})`);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const message = `Olá, *Restaurante Sol do Éden*! Gostaria de fazer o seguinte pedido:\n\n${lines.join('\n')}\n\n*Modalidade:* ${selectedOrderMode}\n*Total Estimado:* ${formatKz(total)}\n\nAguardo confirmação!`;
+            
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Abrir/Fechar Drawer do Carrinho
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // Abrir/Fechar Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Copiar Número de Telefone (Compatível com iframes)
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+244 936 525 605';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Número +244 936 525 605 copiado!');
+            } catch (err) {
+                showToast('Contacto: +244 936 525 605');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Notificação Toast
+        function showToast(text) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-eden-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-sun-400/30 flex items-center gap-2.5 animate-fade-in';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-sun-400"></span><span>${text}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('todos');
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
